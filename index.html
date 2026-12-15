@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Титанік — історія легенди</title>
+<meta name="claude:search" content="Сайт про пароплав «Титанік» українською: анімована сцена з кораблем і айсбергом, факти, хронологія катастрофи, симулятор затоплення та перемикач світлої і темної теми. Схожий на освітній лендінг.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#14202e;--muted:#5a6b7d;--accent:#1d6fa5;--sky1:#9fd3f0;--sky2:#e8f4fb;--sea:#2b7fb3;--sea2:#1d6fa5;--star:0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121c;--card:#122033;--text:#e6eef7;--muted:#93a6ba;--accent:#5bb5ea;--sky1:#050b17;--sky2:#14294a;--sea:#10304d;--sea2:#0a2038;--star:1}}
+:root[data-theme="dark"]{--bg:#0a121c;--card:#122033;--text:#e6eef7;--muted:#93a6ba;--accent:#5bb5ea;--sky1:#050b17;--sky2:#14294a;--sea:#10304d;--sea2:#0a2038;--star:1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .4s,color .4s}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid rgba(128,128,128,.25)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header b{font-size:18px}nav{display:flex;gap:14px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:20px;padding:6px 14px}
+button:hover{background:var(--accent);color:var(--bg)}
+.hero{position:relative;height:min(70vh,460px);overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.stars{opacity:var(--star);transition:opacity .6s}.stars circle{animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+.title{position:absolute;top:14%;width:100%;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);padding:0 16px}
+.title h1{margin:0;font-size:clamp(34px,8vw,64px);letter-spacing:2px}.title p{margin:6px 0 0}
+.ship{animation:bob 4s ease-in-out infinite;transform-origin:center}
+@keyframes bob{50%{transform:translateY(5px) rotate(.6deg)}}
+.cruise{animation:drift 40s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.wave{animation:wv 6s linear infinite}.wave.b{animation-duration:9s;animation-direction:reverse}
+@keyframes wv{to{transform:translateX(-200px)}}
+main{max-width:900px;margin:auto;padding:30px 18px}
+section{margin:40px 0}h2{border-left:4px solid var(--accent);padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card b{display:block;font-size:30px;color:var(--accent)}.card span{color:var(--muted);font-size:14px}
+.tl{border-left:3px solid var(--accent);margin-left:8px}
+.ev{margin:0 0 18px 20px;padding:12px 16px;background:var(--card);border-radius:12px;position:relative;opacity:0;transform:translateX(-24px);transition:.6s}
+.ev.show{opacity:1;transform:none}
+.ev::before{content:"";position:absolute;left:-30px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.ev time{color:var(--accent);font-weight:700}
+.sim{background:var(--card);border-radius:14px;padding:18px}
+.sim svg{width:100%;height:220px;border-radius:10px;background:linear-gradient(var(--sky1),var(--sky2))}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;color:var(--muted)}.out b{color:var(--text)}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:14px}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+header{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+main{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+input[type=range]{height:36px}
+button{min-height:36px}
+.ev{overflow-wrap:anywhere}
+/* Телефон */
+@media (max-width:600px){
+header{padding-top:8px;padding-bottom:8px}header b{font-size:16px}nav a{display:none}
+.hero{height:340px}.title{top:6%}.title h1{letter-spacing:1px}.title p{font-size:14px}
+main{padding-top:16px}section{margin:28px 0}h2{font-size:22px}
+.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.card b{font-size:26px}
+.ev{margin-left:16px;padding:10px 12px}.ev::before{left:-26px}
+.sim{padding:12px}.sim svg{height:170px}
+.out{gap:6px 14px;font-size:14px}
+}
+/* Планшет і ПК */
+@media (min-width:900px){
+body{font-size:17px}header{padding-top:14px;padding-bottom:14px}nav{gap:24px}nav a{font-size:15px}
+.hero{height:min(75vh,560px)}
+main{max-width:1040px;padding-top:44px}
+h2{font-size:30px}
+.grid{grid-template-columns:repeat(4,1fr);gap:20px}.card{padding:26px}.card b{font-size:38px}
+.tl{margin-left:14px}.ev{padding:16px 22px}
+.sim{padding:28px}.sim svg{height:300px}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(0,0,0,.15)}
+}
+.sun{opacity:calc(1 - var(--star))}.moon{opacity:var(--star)}
+.rays{animation:spin 30s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{animation:pulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.5}}
+.cloud{opacity:calc(.9 - var(--star)*.7);animation:cl 70s linear infinite}
+@keyframes cl{from{transform:translateX(-260px)}to{transform:translateX(1060px)}}
+.gulls{opacity:calc(1 - var(--star))}
+.gull{animation:fly 16s linear infinite}
+@keyframes fly{from{transform:translate(-80px,0)}50%{transform:translate(400px,-18px)}to{transform:translate(900px,6px)}}
+.gull path{fill:none;stroke:#34495e;stroke-width:2;stroke-linecap:round;animation:flap .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.35)}}
+.shoot{opacity:0;animation:sh 8s linear infinite}
+@keyframes sh{0%{opacity:0;transform:none}2%{opacity:1}10%{opacity:0;transform:translate(-240px,130px)}100%{opacity:0}}
+.berg{animation:bb 7s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+@keyframes bb{50%{transform:translateY(4px) rotate(-1deg)}}
+.smoke circle{opacity:0;fill:#9aa5b1;animation:sm 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sm{0%{opacity:.75;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-60px,-70px) scale(2.6)}}
+.win circle{animation:fl 5s infinite}.win circle:nth-child(2n){animation-delay:-1.7s}.win circle:nth-child(3n){animation-delay:-3.1s}
+@keyframes fl{0%,80%,100%{opacity:1}90%{opacity:.25}}
+.foam{fill:#fff;opacity:0;animation:fm 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fm{0%{opacity:.8;transform:scale(.5)}100%{opacity:0;transform:translateX(-30px) scale(1.5)}}
+.sp{fill:#fff;animation:tw 2s ease-in-out infinite alternate}
+.title h1 span{display:inline-block;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.7)}}
+.title p{animation:fade 1.6s .9s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.show{opacity:1;transform:none}
+.card.rv.show:hover{transform:translateY(-4px)}
+.bub circle{fill:none;stroke:#fff;opacity:0;animation:bu 3s ease-in infinite}
+.bub circle:nth-child(2){animation-delay:-1s}.bub circle:nth-child(3){animation-delay:-2s}.bub circle:nth-child(4){animation-delay:-.5s}
+@keyframes bu{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-45px)}}
+main{padding-bottom:60px}
+pre{background:#0d1b2a;color:#d6e6f5;padding:16px;border-radius:12px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 0;tab-size:4}
+code{background:rgba(128,128,128,.18);padding:1px 6px;border-radius:6px;font-size:.9em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><b>🚢 RMS Titanic</b>
+<nav><a href="#facts">Факти</a><a href="#time">Хронологія</a><a href="#sim">Симулятор</a><a href="#cpp">C++</a><button id="theme" type="button">🌙 Тема</button></nav></header>
+
+<div class="hero">
+<svg id="scene" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-label="Анімована сцена: Титанік біля айсберга">
+<g class="stars"><circle cx="80" cy="50" r="2" fill="#fff"/><circle cx="220" cy="110" r="1.6" fill="#fff"/><circle cx="360" cy="40" r="2" fill="#fff"/><circle cx="520" cy="90" r="1.8" fill="#fff"/><circle cx="660" cy="45" r="2.2" fill="#fff"/><circle cx="740" cy="130" r="1.5" fill="#fff"/><circle cx="440" cy="150" r="1.4" fill="#fff"/><circle cx="130" cy="170" r="1.6" fill="#fff"/></g>
+<g class="stars"><line class="shoot" x1="640" y1="22" x2="600" y2="40" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+<g class="sun"><circle class="glow" cx="110" cy="90" r="46" fill="#ffe27a" opacity=".35"/><g class="rays" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"><line x1="110" y1="38" x2="110" y2="52"/><line x1="110" y1="142" x2="110" y2="128"/><line x1="58" y1="90" x2="72" y2="90"/><line x1="162" y1="90" x2="148" y2="90"/><line x1="147" y1="53" x2="137" y2="63"/><line x1="73" y1="53" x2="83" y2="63"/><line x1="147" y1="127" x2="137" y2="117"/><line x1="73" y1="127" x2="83" y2="117"/></g><circle cx="110" cy="90" r="26" fill="#ffd34d"/></g>
+<g class="moon"><circle class="glow" cx="110" cy="90" r="44" fill="#fff" opacity=".12"/><circle cx="110" cy="90" r="24" fill="#f4f1d6"/><circle cx="102" cy="84" r="4" fill="#dcd8b4"/><circle cx="118" cy="98" r="5" fill="#dcd8b4"/><circle cx="116" cy="80" r="2.5" fill="#dcd8b4"/></g>
+<g class="cloud" style="animation-duration:75s;animation-delay:-20s"><ellipse cx="60" cy="140" rx="46" ry="14" fill="#fff"/><ellipse cx="90" cy="128" rx="30" ry="12" fill="#fff"/><ellipse cx="35" cy="132" rx="24" ry="10" fill="#fff"/></g>
+<g class="cloud" style="animation-duration:95s;animation-delay:-60s"><ellipse cx="60" cy="80" rx="52" ry="15" fill="#fff"/><ellipse cx="85" cy="68" rx="32" ry="13" fill="#fff"/></g>
+<g class="cloud" style="animation-duration:60s;animation-delay:-5s"><ellipse cx="60" cy="190" rx="40" ry="11" fill="#fff"/><ellipse cx="78" cy="182" rx="24" ry="9" fill="#fff"/></g>
+<g class="gulls"><g class="gull" style="animation-duration:18s"><path d="M300 120 q8 -9 16 0 q8 -9 16 0"/></g><g class="gull" style="animation-duration:23s;animation-delay:-9s"><path d="M200 150 q8 -9 16 0 q8 -9 16 0"/></g><g class="gull" style="animation-duration:20s;animation-delay:-4s"><path d="M400 95 q8 -9 16 0 q8 -9 16 0"/></g></g>
+<g class="berg"><polygon points="640,300 690,215 720,250 760,200 800,300" fill="#eaf6ff"/>
+<polygon points="690,215 720,250 705,300 670,300" fill="#bcdcf0"/></g>
+<g class="cruise"><g class="ship">
+<polygon points="120,300 560,300 530,345 150,345" fill="#1b1f27"/>
+<rect x="120" y="292" width="440" height="10" fill="#c0392b"/>
+<rect x="190" y="255" width="300" height="38" fill="#f3efe6"/>
+<rect x="230" y="232" width="210" height="24" fill="#f3efe6"/>
+<g fill="#d98a2b" stroke="#111" stroke-width="2"><rect x="235" y="190" width="26" height="45"/><rect x="285" y="190" width="26" height="45"/><rect x="335" y="190" width="26" height="45"/><rect x="385" y="190" width="26" height="45"/></g>
+<g fill="#111"><rect x="235" y="190" width="26" height="8"/><rect x="285" y="190" width="26" height="8"/><rect x="335" y="190" width="26" height="8"/><rect x="385" y="190" width="26" height="8"/></g>
+<g class="win" fill="#ffd966"><circle cx="210" cy="274" r="3"/><circle cx="240" cy="274" r="3"/><circle cx="270" cy="274" r="3"/><circle cx="300" cy="274" r="3"/><circle cx="330" cy="274" r="3"/><circle cx="360" cy="274" r="3"/><circle cx="390" cy="274" r="3"/><circle cx="420" cy="274" r="3"/><circle cx="450" cy="274" r="3"/></g>
+<line x1="170" y1="255" x2="170" y2="200" stroke="#333" stroke-width="3"/><line x1="470" y1="255" x2="470" y2="200" stroke="#333" stroke-width="3"/>
+<g class="smoke"><circle cx="248" cy="186" r="8"/><circle cx="248" cy="186" r="8" style="animation-delay:-2s"/><circle cx="298" cy="186" r="8" style="animation-delay:-.7s"/><circle cx="298" cy="186" r="8" style="animation-delay:-2.7s"/><circle cx="348" cy="186" r="8" style="animation-delay:-1.3s"/><circle cx="348" cy="186" r="8" style="animation-delay:-3.3s"/></g>
+</g></g>
+<g fill="var(--sea)"><path class="wave" d="M-200 320 q50 -22 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V460 H-200z"/></g>
+<g fill="var(--sea2)" opacity=".92"><path class="wave b" d="M-200 350 q50 -20 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V460 H-200z"/></g>
+<g><ellipse class="foam" cx="150" cy="328" rx="30" ry="5"/><ellipse class="foam" cx="260" cy="330" rx="34" ry="5" style="animation-delay:-.8s"/><ellipse class="foam" cx="370" cy="328" rx="32" ry="5" style="animation-delay:-1.6s"/><ellipse class="foam" cx="470" cy="330" rx="30" ry="5" style="animation-delay:-.4s"/><ellipse class="foam" cx="550" cy="326" rx="26" ry="5" style="animation-delay:-2s"/></g>
+<g><circle class="sp" cx="100" cy="380" r="1.8"/><circle class="sp" cx="250" cy="410" r="1.8" style="animation-delay:-.6s"/><circle class="sp" cx="420" cy="370" r="1.8" style="animation-delay:-1.2s"/><circle class="sp" cx="560" cy="430" r="1.8" style="animation-delay:-.3s"/><circle class="sp" cx="680" cy="390" r="1.8" style="animation-delay:-1.5s"/><circle class="sp" cx="330" cy="440" r="1.8" style="animation-delay:-.9s"/><circle class="sp" cx="740" cy="360" r="1.8" style="animation-delay:-1.8s"/></g>
+</svg>
+<div class="title"><h1>ТИТАНІК</h1><p>1912 · «непотопний» корабель і найвідоміша катастрофа на морі</p></div>
+</div>
+
+<main>
+<section id="facts"><h2>Факти про корабель</h2>
+<div class="grid">
+<div class="card"><b data-n="269">0</b><span>метрів завдовжки</span></div>
+<div class="card"><b data-n="2224">0</b><span>людей на борту</span></div>
+<div class="card"><b data-n="46328">0</b><span>тонн водотоннажність</span></div>
+<div class="card"><b data-n="705">0</b><span>врятованих</span></div>
+</div>
+<p>«Титанік» збудувала верф Harland & Wolff у Белфасті для компанії White Star Line. Це був другий із трьох суден класу «Олімпік» і одне з найбільших та найрозкішніших суден свого часу. 10 квітня 1912 року він вирушив з Саутгемптона у перший рейс до Нью-Йорка.</p></section>
+
+<section id="time"><h2>Хронологія</h2>
+<div class="tl">
+<div class="ev"><time>10 квітня</time><br>Відплиття з Саутгемптона, зупинки у Шербурі та Квінстауні.</div>
+<div class="ev"><time>14 квітня, 23:40</time><br>Зіткнення з айсбергом в Північній Атлантиці. Пробито кілька відсіків носової частини.</div>
+<div class="ev"><time>15 квітня, 00:15</time><br>Радисти надсилають сигнали лиха, починається спуск рятувальних шлюпок.</div>
+<div class="ev"><time>15 квітня, 02:20</time><br>Корабель повністю йде під воду.</div>
+<div class="ev"><time>15 квітня, 04:00</time><br>На місце прибуває «Карпатія» й підбирає вцілілих.</div>
+</div></section>
+
+<section id="sim"><h2>Симулятор затоплення</h2>
+<div class="sim">
+<p>Спрощена модель: час після зіткнення від 0 до 160 хвилин. Та сама формула є в C++ файлі.</p>
+<svg viewBox="0 0 600 220" aria-label="Корабель, що тоне">
+<g id="simShip" style="transform-origin:300px 130px;transition:transform .25s">
+<polygon points="150,130 450,130 430,160 170,160" fill="#1b1f27"/>
+<rect x="200" y="105" width="200" height="25" fill="#f3efe6"/>
+<rect x="240" y="70" width="18" height="35" fill="#d98a2b"/><rect x="290" y="70" width="18" height="35" fill="#d98a2b"/><rect x="340" y="70" width="18" height="35" fill="#d98a2b"/>
+</g>
+<path class="wave" fill="var(--sea)" opacity=".85" d="M-200 145 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V220 H-200z"/>
+<path class="wave b" fill="var(--sea2)" opacity=".9" d="M-200 165 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V220 H-200z"/>
+<g class="bub"><circle cx="230" cy="185" r="3"/><circle cx="300" cy="190" r="4"/><circle cx="360" cy="184" r="3"/><circle cx="410" cy="192" r="2.5"/></g>
+</svg>
+<input id="t" type="range" min="0" max="160" value="0" aria-label="Хвилини після зіткнення">
+<div class="out"><span>Час: <b id="o1">0</b> хв</span><span>Нахил: <b id="o2">0</b>°</span><span>Заповнення: <b id="o3">0</b>%</span><span id="o4"></span></div>
+</div></section>
+<section id="cpp"><h2>C++ код моделі</h2>
+<p>Ця сама модель працює в симуляторі вище. Скопіюйте код у файл <code>titanic.cpp</code> і зберіть: <code>g++ titanic.cpp -o titanic</code>. Для WebAssembly: <code>emcc titanic.cpp -o titanic.js -sEXPORTED_FUNCTIONS=_tilt,_water</code>.</p>
+<button id="cp" type="button">📋 Копіювати код</button>
+<pre id="code">// Модель затоплення «Титаніка» (та сама формула, що в JavaScript)
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;algorithm&gt;
+
+extern "C" {
+    double clamp01(int minute) {
+        return std::min(std::max(minute / 160.0, 0.0), 1.0);
+    }
+    // Кут нахилу, градуси
+    double tilt(int minute) {
+        return 90.0 * std::pow(clamp01(minute), 3);
+    }
+    // Заповнення водою, %
+    double water(int minute) {
+        return 100.0 * std::pow(clamp01(minute), 1.5);
+    }
+}
+
+int main() {
+    std::cout &lt;&lt; "Хв\tНахил(°)\tВода(%)\n";
+    for (int m = 0; m &lt;= 160; m += 20) {
+        std::cout &lt;&lt; m &lt;&lt; "\t" &lt;&lt; tilt(m) &lt;&lt; "\t\t" &lt;&lt; water(m) &lt;&lt; "\n";
+    }
+    return 0;
+}
+</pre></section>
+</main>
+
+
+<script>
+// Модель, ідентична titanic.cpp
+function tilt(m){var x=Math.min(Math.max(m/160,0),1);return 90*Math.pow(x,3)}
+function water(m){var x=Math.min(Math.max(m/160,0),1);return 100*Math.pow(x,1.5)}
+var root=document.documentElement,btn=document.getElementById('theme');
+function isDark(){var a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function label(){btn.textContent=isDark()?'☀️ Світла':'🌙 Темна'}
+try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+label();
+btn.onclick=function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()};
+var r=document.getElementById('t'),ship=document.getElementById('simShip');
+function upd(){var m=+r.value,a=tilt(m),w=water(m);
+o1.textContent=m;o2.textContent=a.toFixed(1);o3.textContent=w.toFixed(0);
+ship.style.transform='translateY('+(w*0.9)+'px) rotate('+(-a*0.6)+'deg)';
+o4.textContent=m>=160?'Корабель затонув':m>=145?'Критичний нахил':m>0?'Триває затоплення':'Зіткнення'}
+r.oninput=upd;upd();
+var scene=document.getElementById('scene');
+var h1=document.querySelector('.title h1');
+h1.innerHTML=h1.textContent.split('').map(function(c,i){return '<span style="animation-delay:'+(i*.08)+'s">'+c+'</span>'}).join('');
+var ti=document.querySelector('.title');
+addEventListener('scroll',function(){var y=scrollY;if(y>700)return;ti.style.transform='translateY('+y*.35+'px)';ti.style.opacity=Math.max(0,1-y/380);scene.style.transform='translateY('+y*.12+'px)'},{passive:true});
+function fit(){scene.setAttribute('preserveAspectRatio',innerWidth<700?'xMidYMax meet':'xMidYMid slice')}
+fit();addEventListener('resize',fit);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll('.ev').forEach(function(e){io.observe(e)});
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.n,st=performance.now();
+(function f(t){var p=Math.min((t-st)/1500,1);el.textContent=Math.round(n*p).toLocaleString('uk-UA');if(p<1)requestAnimationFrame(f)})(st);co.unobserve(el)})});
+document.querySelectorAll('[data-n]').forEach(function(e){co.observe(e)});
+document.querySelectorAll('h2,.card,.sim,section>p').forEach(function(e,i){e.classList.add('rv');if(e.classList.contains('card'))e.style.transitionDelay=((i%4)*.12)+'s';io.observe(e)});
+var cp=document.getElementById('cp');
+cp.onclick=function(){var box=document.getElementById('code');
+function sel(){var r=document.createRange();r.selectNodeContents(box);var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Виділено — скопіюйте вручну'}
+try{navigator.clipboard.writeText(box.textContent).then(function(){cp.textContent='✅ Скопійовано'},sel)}catch(e){sel()}};
+</script>
+</body>
+</html>
